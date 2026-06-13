@@ -212,12 +212,17 @@ input[type="range"] {
   border-radius: 6px;
   cursor: pointer;
   font-size: 0.82rem;
-  transition: all 0.15s;
+  transition: background 0.15s, transform 0.12s, opacity 0.15s;
   text-align: left;
 }
 
 .action-btn:hover:not(:disabled) {
   background: #2a4068;
+  transform: translateY(-1px);
+}
+
+.action-btn:active:not(:disabled) {
+  transform: translateY(0px);
 }
 
 .action-btn:disabled {
@@ -255,6 +260,11 @@ input[type="range"] {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: box-shadow 0.3s;
+}
+
+.canvas-container:hover {
+  box-shadow: 0 8px 40px rgba(233, 69, 96, 0.15);
 }
 
 #pixel-canvas {
