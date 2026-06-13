@@ -9,7 +9,8 @@ A full-featured, browser-based pixel art editor — draw, paint, and export your
 - **Flood Fill** — instantly fill contiguous areas with color
 - **Color Picker** — sample any color on the canvas
 - **30-color palette** — pre-selected palette plus custom color picker
-- **Undo support** — up to 50 steps of history (keyboard: `Z` or `Ctrl+Z`)
+- **Undo & Redo** — up to 50 steps of history (keyboard: `Z` / `Ctrl+Z` / `Ctrl+Y`)
+- **Right-click pick** — right-click any pixel to sample its color instantly
 - **Export to PNG** — download your art as a clean pixel-perfect PNG
 - **Resizable pixels** — adjust pixel size for comfortable drawing
 - **Keyboard shortcuts** — fast tool switching without the mouse
@@ -38,6 +39,7 @@ python3 -m http.server 8080
 | `I` | Color picker |
 | `Z` | Undo         |
 | `Ctrl+Z` | Undo    |
+| `Ctrl+Y` / `Ctrl+Shift+Z` | Redo |
 
 ## 🛠️ Technologies
 
