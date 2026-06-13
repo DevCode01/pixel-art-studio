@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Art Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎨 Pixel Art Studio</h1>
+    <p class="subtitle">Draw pixel art, export your creations</p>
+  </header>
+
+  <main>
+    <aside class="toolbar">
+      <div class="tool-group">
+        <h3>Tools</h3>
+        <button class="tool-btn active" data-tool="paint" title="Paint (P)">✏️ Paint</button>
+        <button class="tool-btn" data-tool="erase" title="Erase (E)">🧹 Erase</button>
+        <button class="tool-btn" data-tool="fill" title="Fill (F)">🪣 Fill</button>
+        <button class="tool-btn" data-tool="picker" title="Color Picker (I)">💉 Pick</button>
+      </div>
+
+      <div class="tool-group">
+        <h3>Colors</h3>
+        <div class="palette" id="palette"></div>
+        <div class="color-custom">
+          <label for="custom-color">Custom</label>
+          <input type="color" id="custom-color" value="#ff0000">
+        </div>
+        <div class="current-color-preview">
+          <span>Current:</span>
+          <span class="color-swatch" id="current-color-swatch" style="background:#ff0000"></span>
+          <span id="current-color-hex">#ff0000</span>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <h3>Canvas</h3>
+        <label>
+          Size:
+          <select id="grid-size">
+            <option value="8">8×8</option>
+            <option value="16" selected>16×16</option>
+            <option value="24">24×24</option>
+            <option value="32">32×32</option>
+            <option value="48">48×48</option>
+            <option value="64">64×64</option>
+          </select>
+        </label>
+        <label>
+          Pixel size:
+          <input type="range" id="pixel-size" min="10" max="40" value="28">
+          <span id="pixel-size-label">28px</span>
+        </label>
+      </div>
+
+      <div class="tool-group actions">
+        <h3>Actions</h3>
+        <button id="btn-clear" class="action-btn">🗑️ Clear</button>
+        <button id="btn-undo" class="action-btn" disabled>↩️ Undo</button>
+        <button id="btn-export" class="action-btn export-btn">📥 Export PNG</button>
+      </div>
+    </aside>
+
+    <section class="canvas-area">
+      <div class="canvas-container" id="canvas-container">
+        <canvas id="pixel-canvas"></canvas>
+      </div>
+      <div class="canvas-info">
+        <span id="canvas-info-size">16×16</span>
+        <span id="canvas-info-zoom">Zoom: 100%</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Keyboard shortcuts: <kbd>P</kbd> Paint · <kbd>E</kbd> Erase · <kbd>F</kbd> Fill · <kbd>I</kbd> Pick · <kbd>Z</kbd> Undo · <kbd>Ctrl+Z</kbd> Undo</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
