@@ -11,6 +11,7 @@ A full-featured, browser-based pixel art editor — draw, paint, and export your
 - **30-color palette** — pre-selected palette plus custom color picker
 - **Undo & Redo** — up to 50 steps of history (keyboard: `Z` / `Ctrl+Z` / `Ctrl+Y`)
 - **Right-click pick** — right-click any pixel to sample its color instantly
+- **Hover preview** — see which pixel you're about to paint with a subtle highlight
 - **Export to PNG** — download your art as a clean pixel-perfect PNG
 - **Resizable pixels** — adjust pixel size for comfortable drawing
 - **Keyboard shortcuts** — fast tool switching without the mouse

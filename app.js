@@ -41,6 +41,9 @@
 
   const toolBtns = document.querySelectorAll('.tool-btn');
 
+  // ── Hover state ───────────────────────────────────────────
+  let hoverPos = null;
+
   // ── Default palette ────────────────────────────────────────────────────
   const DEFAULT_PALETTE = [
     '#000000', '#ffffff', '#ff0000', '#ff8800', '#ffff00', '#00ff00',
@@ -154,6 +157,12 @@
       ctx.moveTo(0, pos);
       ctx.lineTo(size, pos);
       ctx.stroke();
+    }
+
+    // Draw hover indicator
+    if (hoverPos) {
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(hoverPos.col * state.pixelSize, hoverPos.row * state.pixelSize, state.pixelSize, state.pixelSize);
     }
   }
 
@@ -321,6 +330,14 @@
       if (picked) selectColor(picked);
     });
 
+    canvas.addEventListener('mouseleave', () => {
+      if (hoverPos) {
+        hoverPos = null;
+        infoCoords.textContent = '—';
+        render();
+      }
+    });
+
     canvas.addEventListener('mousedown', (e) => {
       e.preventDefault();
       const pos = getGridPos(e.clientX, e.clientY);
@@ -339,8 +356,17 @@
       const pos = getGridPos(e.clientX, e.clientY);
       if (pos) {
         infoCoords.textContent = `${pos.row},${pos.col}`;
+        // Update hover indicator if position changed
+        if (!hoverPos || hoverPos.row !== pos.row || hoverPos.col !== pos.col) {
+          hoverPos = pos;
+          render();
+        }
       } else {
         infoCoords.textContent = '—';
+        if (hoverPos) {
+          hoverPos = null;
+          render();
+        }
       }
       if (!state.isDrawing) return;
       if (!pos) return;
