@@ -33,8 +33,10 @@
   const currentHex = document.getElementById('current-color-hex');
   const infoSize = document.getElementById('canvas-info-size');
   const infoZoom = document.getElementById('canvas-info-zoom');
+  const infoCoords = document.getElementById('canvas-info-coords');
   const undoBtn = document.getElementById('btn-undo');
-  const clearBtn = document.getElementById('btn-clear');
+ const redoBtn = document.getElementById('btn-redo');
+ const clearBtn = document.getElementById('btn-clear');
   const exportBtn = document.getElementById('btn-export');
 
   const toolBtns = document.querySelectorAll('.tool-btn');
@@ -91,6 +93,7 @@
     infoSize.textContent = `${state.gridSize}×${state.gridSize}`;
     infoZoom.textContent = `Zoom: ${Math.round(state.pixelSize / 28 * 100)}%`;
     undoBtn.disabled = state.historyIndex <= 0;
+    redoBtn.disabled = state.historyIndex >= state.history.length - 1;
 
     // Palette active state
     document.querySelectorAll('.palette-color').forEach((el) => {
@@ -261,6 +264,14 @@
     updateUI();
   }
 
+  function redo() {
+    if (state.historyIndex >= state.history.length - 1) return;
+    state.historyIndex++;
+    state.pixels = state.history[state.historyIndex].slice();
+    render();
+    updateUI();
+  }
+
   // ── Clear ──────────────────────────────────────────────────────────────
   function clearCanvas() {
     if (state.pixels.every((p) => p === '')) return;
@@ -302,6 +313,14 @@
   // ── Events ─────────────────────────────────────────────────────────────
   function bindEvents() {
     // Mouse events on canvas
+    canvas.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      const pos = getGridPos(e.clientX, e.clientY);
+      if (!pos) return;
+      const picked = state.pixels[pos.idx] || '';
+      if (picked) selectColor(picked);
+    });
+
     canvas.addEventListener('mousedown', (e) => {
       e.preventDefault();
       const pos = getGridPos(e.clientX, e.clientY);
@@ -317,8 +336,13 @@
     });
 
     canvas.addEventListener('mousemove', (e) => {
-      if (!state.isDrawing) return;
       const pos = getGridPos(e.clientX, e.clientY);
+      if (pos) {
+        infoCoords.textContent = `${pos.row},${pos.col}`;
+      } else {
+        infoCoords.textContent = '—';
+      }
+      if (!state.isDrawing) return;
       if (!pos) return;
       // Don't flood-fill on drag
       if (state.tool === 'fill' || state.tool === 'picker') return;
@@ -403,6 +427,7 @@
     // Actions
     clearBtn.addEventListener('click', clearCanvas);
     undoBtn.addEventListener('click', undo);
+    redoBtn.addEventListener('click', redo);
     exportBtn.addEventListener('click', exportPNG);
 
     // Keyboard shortcuts
@@ -415,6 +440,7 @@
       else if (key === 'i') setTool('picker');
       else if (key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); undo(); }
       else if (key === 'z' && !e.ctrlKey && !e.metaKey) undo();
+      else if ((key === 'y' && (e.ctrlKey || e.metaKey)) || (key === 'z' && e.shiftKey && (e.ctrlKey || e.metaKey))) { e.preventDefault(); redo(); }
     });
   }
 

@@ -60,6 +60,7 @@
         <h3>Actions</h3>
         <button id="btn-clear" class="action-btn">🗑️ Clear</button>
         <button id="btn-undo" class="action-btn" disabled>↩️ Undo</button>
+        <button id="btn-redo" class="action-btn" disabled>↪️ Redo</button>
         <button id="btn-export" class="action-btn export-btn">📥 Export PNG</button>
       </div>
     </aside>
@@ -71,12 +72,13 @@
       <div class="canvas-info">
         <span id="canvas-info-size">16×16</span>
         <span id="canvas-info-zoom">Zoom: 100%</span>
+        <span id="canvas-info-coords">—</span>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Keyboard shortcuts: <kbd>P</kbd> Paint · <kbd>E</kbd> Erase · <kbd>F</kbd> Fill · <kbd>I</kbd> Pick · <kbd>Z</kbd> Undo · <kbd>Ctrl+Z</kbd> Undo</p>
+    <p>Keyboard shortcuts: <kbd>P</kbd> Paint · <kbd>E</kbd> Erase · <kbd>F</kbd> Fill · <kbd>I</kbd> Pick · <kbd>Z</kbd> Undo · <kbd>Ctrl+Z</kbd> Undo · <kbd>Ctrl+Y</kbd> Redo</p>
   </footer>
 
   <script src="app.js"></script>
